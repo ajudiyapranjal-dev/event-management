@@ -1,0 +1,492 @@
+{
+	"info": {
+		"_postman_id": "6bf6e74b-a12d-4252-9f46-e5a0306ff7ca",
+		"name": "Event_management",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40386789"
+	},
+	"item": [
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"login\", \"email\": \"anjali@gmail.com\", \"password\": \"Anjali12345\"}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/auth.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"auth.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "registration",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "action",
+							"value": "register",
+							"type": "text"
+						},
+						{
+							"key": "full_name",
+							"value": "anjali",
+							"type": "text"
+						},
+						{
+							"key": "username ",
+							"value": "anjali",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "anjali@gmail.com",
+							"type": "text"
+						},
+						{
+							"key": "password",
+							"value": "Anjali12345",
+							"type": "text"
+						},
+						{
+							"key": "phone",
+							"value": "1234567890",
+							"type": "text"
+						},
+						{
+							"key": "address",
+							"value": "rajkot",
+							"type": "text"
+						},
+						{
+							"key": "profile_image",
+							"type": "file",
+							"src": "/C:/Users/Administrator/Pictures/Screenshots/Screenshot 2026-01-05 155111.png"
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/auth.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"auth.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "all-event",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": []
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/events.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"events.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "single-event",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"get_event\", \"id\": 3}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/events.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"events.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add-event",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"action\": \"add_event\",\r\n  \"title\": \"new year\",\r\n  \"description\": \"ssdfsdfsgdfs\",\r\n  \"category_id\": 2,\r\n  \"organizer_id\": 1,\r\n  \"location\": \"mumbai\",\r\n  \"address\": \"malad\",\r\n  \"date\": \"2026-10-05\",\r\n  \"start_time\": \"10:00\",\r\n  \"end_time\": \"12:00\",\r\n  \"ticket_price\": 500,\r\n  \"available_seats\": 20,\r\n  \"total_seats\": 50,\r\n  \"image\": \"Screenshot-2025-12-26-151322.png\",\r\n  \"status\": \"active\"\r\n}\r\n",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/events.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"events.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create-booking",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"create_booking\", \"user_id\": 1, \"event_id\": 2, \"seats_booked\": 2, \"total_amount\": 100.00}"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/bookings.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"bookings.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-user-booking",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"get_user_bookings\", \"user_id\": 1}"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/bookings.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"bookings.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "payment",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"process_payment\", \"booking_id\": 2, \"amount\": 100.00, \"payment_method\": \"credit_card\", \"payment_details\": \"card_info\"}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/payments.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"payments.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add-review",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"add_review\", \"user_id\": 1, \"event_id\": 2, \"rating\": 5, \"comment\": \"Great event!\"}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/reviews.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"reviews.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-event-review",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"get_event_reviews\", \"event_id\": 2}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/reviews.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"reviews.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-user-profile",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"get_profile\", \"user_id\": 1}\r\n"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/auth.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"auth.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update-user-profile",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"update_profile\", \"user_id\": 2, \"full_name\": \"irs\", \"email\": \"ira@gmail.com\", \"phone\": \"0987654321\", \"address\": \"456 New St\"}"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/auth.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"auth.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "all-category",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"get_categories\", \"page\": 1, \"limit\": 10}"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/categories.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"categories.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "single-category",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"get_category\", \"id\": 1}"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/categories.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"categories.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "add-category",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"add_category\", \"name\": \"Category Name\", \"description\": \"Category Description\", \"image\": \"uploads/categories/image.jpg\", \"status\": \"active\"}"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/categories.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"categories.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "update-category",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"update_category\", \"id\": 6, \"name\": \"Updated Name\", \"description\": \"Updated Description\", \"image\": \"uploads/categories/new_image.jpg\", \"status\": \"active\"}"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/categories.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"categories.php"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete-category",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\"action\": \"delete_category\", \"id\": 6}"
+				},
+				"url": {
+					"raw": "http://localhost/event%20management/api/categories.php",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"path": [
+						"event%20management",
+						"api",
+						"categories.php"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
